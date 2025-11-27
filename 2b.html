@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>AJAX Form (Offline)</h3>
+
+<form id="form">
+  Name: <input id="name"><br>
+  Email: <input id="email"><br>
+  <button>Submit</button>
+</form>
+
+<p id="out"></p>
+
+<script>
+const mockServer = {
+  users: [],
+  send(data) {
+    return new Promise(r => setTimeout(() => {
+      this.users.push(data);
+      r({msg:`Hi ${data.name}, saved!`, users:this.users});
+    }, 300));
+  }
+};
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  let name = name.value.trim(), email = email.value.trim();
+  if(!name || !email) return out.textContent = "Enter all fields!";
+  out.textContent = "Sending...";
+  let res = await mockServer.send({name, email});
+  out.innerHTML = `${res.msg}<br><b>All Users:</b><br>` +
+    res.users.map(u=>`• ${u.name} (${u.email})`).join("<br>");
+  form.reset();
+};
+</script>
+</body>
+</html>

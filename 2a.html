@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>JS Demo</h2>
+        <div id="out"></div>
+        <script>
+            let name="chand",age=21;
+            let greet=user=>"hello"+user;
+            let student={name:"chand",
+            course:"AIML",
+            info(){return this.name+"studies"+this.course;}};
+            document.getElementById("out").innerHTML=`name:${name}<br>,
+            age:${age} <br>
+            greet:${greet(name)}<br>
+            object:${student.info()}`
+        </script>
+    </body>
+</html>
